@@ -223,6 +223,18 @@ export class FrostboundGame {
     resolvePlayerCollisions(this.player, dt, solids, this.currentLevel.width);
     this.player.updateAnimationState();
 
+    if (
+      !this.player.dead &&
+      this.player.onGround &&
+      Math.abs(this.player.vx) > 120 &&
+      Math.random() < dt * 14
+    ) {
+      this.particles.emitFootstepFrost(
+        this.player.x + this.player.w * 0.5,
+        this.player.y + this.player.h
+      );
+    }
+
     // 5. Death / Respawn timer
     if (this.player.dead) {
       if (this.player.deathTimer <= 0) {

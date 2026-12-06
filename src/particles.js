@@ -145,6 +145,27 @@ export class ParticleSystem {
     }
   }
 
+  emitFootstepFrost(x, y) {
+    this.particles.push({
+      x: x + (Math.random() - 0.5) * 10,
+      y: y - 2,
+      vx: (Math.random() - 0.5) * 32,
+      vy: -16 - Math.random() * 24,
+      size: 1.8 + Math.random() * 2,
+      life: 0.25 + Math.random() * 0.2,
+      maxLife: 0.45,
+      color: "#bae6fd",
+      shape: "circle",
+      gravity: 40,
+    });
+  }
+
+  emitVictoryFireworks(x, y) {
+    const colors = ["#67e8f9", "#38bdf8", "#c084fc", "#f0f9ff"];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    this.emitSparkles(x, y, color, 22);
+  }
+
   update(dt) {
     for (const s of this.snowflakes) {
       s.phase += dt * 1.6;

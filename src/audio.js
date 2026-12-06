@@ -105,4 +105,11 @@ export class AudioEngine {
       this.playTone(n, n * 1.02, 0.22, "sine", 0.15, idx * 0.07);
     });
   }
+
+  playVictoryFanfare() {
+    const chord = [523, 659, 784, 1046, 1318, 1568];
+    chord.forEach((n, idx) => {
+      this.playTone(n, n, 0.42, "triangle", 0.16, idx * 0.08);
+    });
+  }
 }
