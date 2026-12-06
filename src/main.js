@@ -170,9 +170,15 @@ function initApp() {
   document.getElementById("btn-howto-back")?.addEventListener("click", () => showScreen("menu"));
   document.getElementById("btn-settings-back")?.addEventListener("click", () => showScreen("menu"));
 
-  // HUD & Overlay Buttons
-  document.getElementById("btn-hud-pause")?.addEventListener("click", () => game.togglePause());
-  document.getElementById("btn-hud-restart")?.addEventListener("click", () => game.restartLevel());
+  // HUD & Overlay Buttons (blur after click so Space key always jumps cleanly)
+  document.getElementById("btn-hud-pause")?.addEventListener("click", (e) => {
+    e.currentTarget.blur();
+    game.togglePause();
+  });
+  document.getElementById("btn-hud-restart")?.addEventListener("click", (e) => {
+    e.currentTarget.blur();
+    game.restartLevel();
+  });
 
   document.getElementById("btn-pause-resume")?.addEventListener("click", () => game.togglePause());
   document.getElementById("btn-pause-restart")?.addEventListener("click", () => game.restartLevel());
@@ -269,22 +275,25 @@ function startMenuBackground() {
   window.addEventListener("resize", resize);
 
   function loop() {
-    ctx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-    ctx.fillStyle = "#e0f2fe";
-    for (const f of flakes) {
-      f.x += f.vx * 0.016;
-      f.y += f.vy * 0.016;
-      if (f.y > bgCanvas.height) {
-        f.y = -4;
-        f.x = Math.random() * bgCanvas.width;
+    const gameActive = document.getElementById("screen-game")?.classList.contains("active");
+    if (!gameActive) {
+      ctx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      ctx.fillStyle = "#e0f2fe";
+      for (const f of flakes) {
+        f.x += f.vx * 0.016;
+        f.y += f.vy * 0.016;
+        if (f.y > bgCanvas.height) {
+          f.y = -4;
+          f.x = Math.random() * bgCanvas.width;
+        }
+        if (f.x < 0) f.x = bgCanvas.width;
+        ctx.globalAlpha = f.alpha;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
       }
-      if (f.x < 0) f.x = bgCanvas.width;
-      ctx.globalAlpha = f.alpha;
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.globalAlpha = 1;
     }
-    ctx.globalAlpha = 1;
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);

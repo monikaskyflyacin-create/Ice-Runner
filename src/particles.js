@@ -190,6 +190,9 @@ export class ParticleSystem {
       p.x += p.vx * dt;
       p.y += p.vy * dt;
     }
+    if (this.particles.length > 320) {
+      this.particles.splice(0, this.particles.length - 320);
+    }
   }
 
   clearWorldParticles() {
