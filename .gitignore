@@ -1,0 +1,19 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Node / Testing artifacts
+node_modules/
+npm-debug.log*
+.cache/
+tmp/
+
+# Environment / Secrets
+.env
+.env.*
+*.pem
+*.key
