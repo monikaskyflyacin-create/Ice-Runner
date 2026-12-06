@@ -232,6 +232,9 @@ export class FrostboundGame {
         } else {
           this.player.resetToSpawn(false);
           this.ice.resetAllIce();
+          if (this.world.boss) {
+            this.world.boss.projectiles = [];
+          }
         }
       }
     } else {

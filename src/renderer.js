@@ -784,9 +784,21 @@ export class GameRenderer {
     if (boss.state === "defeated") return;
     ctx.save();
 
-    // Draw Conduit Rune Seal Weak Point
+    // Draw Conduit Rune Seal Weak Point + Tether to Active Conduit
     if (boss.sealObj) {
       const s = boss.sealObj;
+      const conduit = ice.zones.find((z) => z.id === boss.currentTargetZoneId);
+      if (conduit) {
+        ctx.save();
+        ctx.strokeStyle = s.active ? "rgba(34, 211, 238, 0.85)" : "rgba(167, 139, 250, 0.35)";
+        ctx.lineWidth = s.active ? 3 : 1.5;
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath();
+        ctx.moveTo(conduit.x + conduit.w * 0.5, conduit.y + 8);
+        ctx.lineTo(s.x + s.w * 0.5, s.y + s.h * 0.5);
+        ctx.stroke();
+        ctx.restore();
+      }
       const pulse = 0.65 + 0.35 * Math.sin(this.time * 6);
       ctx.save();
       ctx.shadowColor = s.active ? "rgba(34, 211, 238, 1)" : "rgba(167, 139, 250, 0.6)";
@@ -841,6 +853,15 @@ export class GameRenderer {
     ctx.beginPath();
     ctx.arc(cx + boss.dir * 3, cy - 4, 5, 0, Math.PI * 2);
     ctx.fill();
+
+    // Arcane Frost Barrier Ring around Boss
+    ctx.strokeStyle = boss.sealObj?.active
+      ? "rgba(251, 113, 133, 0.75)"
+      : "rgba(56, 189, 248, 0.45)";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, boss.w * 0.64, this.time * 1.4, this.time * 1.4 + Math.PI * 1.35);
+    ctx.stroke();
 
     // Projectiles
     for (const p of boss.projectiles) {
