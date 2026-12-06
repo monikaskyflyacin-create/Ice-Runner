@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frostbound – The Frozen Kingdom</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Atmospheric Menu Canvas Background -->
+    <canvas id="menu-bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- MAIN MENU -->
+    <section id="screen-menu" class="screen active" aria-label="Main Menu">
+      <div class="frost-card menu-panel">
+        <div class="crown-emblem" aria-hidden="true">❄</div>
+        <p class="subtitle-tag">THE FROZEN KINGDOM</p>
+        <h1 class="game-logo">FROSTBOUND</h1>
+        <p class="tagline">Freeze the waters. Cross the abyss. Reclaim the Eternal Throne.</p>
+
+        <div class="menu-actions">
+          <button id="btn-play" class="btn btn-primary">
+            <span class="btn-icon">▶</span>
+            <span id="btn-play-label">Play Realm</span>
+          </button>
+          <button id="btn-levels" class="btn btn-secondary">
+            <span class="btn-icon">❖</span>
+            <span>Level Selection</span>
+          </button>
+          <button id="btn-howto" class="btn btn-secondary">
+            <span class="btn-icon">✦</span>
+            <span>How to Play</span>
+          </button>
+          <button id="btn-settings" class="btn btn-secondary">
+            <span class="btn-icon">⚙</span>
+            <span>Settings</span>
+          </button>
+        </div>
+
+        <div class="menu-footer">
+          <span id="menu-progress-summary">Progress: 0 / 6 Realms Cleared</span>
+          <span class="divider">•</span>
+          <span id="menu-best-score">Total Best Score: 0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL SELECTION -->
+    <section id="screen-levels" class="screen" aria-label="Level Selection">
+      <div class="frost-card levels-panel">
+        <div class="panel-header">
+          <div>
+            <p class="subtitle-tag">SELECT REALM</p>
+            <h2>The Six Frozen Realms</h2>
+          </div>
+          <button id="btn-levels-back" class="btn btn-ghost">← Back</button>
+        </div>
+        <div id="level-grid" class="level-grid"></div>
+      </div>
+    </section>
+
+    <!-- HOW TO PLAY -->
+    <section id="screen-howto" class="screen" aria-label="How to Play">
+      <div class="frost-card modal-panel">
+        <div class="panel-header">
+          <div>
+            <p class="subtitle-tag">ARCANE CODEX</p>
+            <h2>How to Play</h2>
+          </div>
+          <button id="btn-howto-back" class="btn btn-ghost">← Back</button>
+        </div>
+        <div class="howto-grid">
+          <div class="howto-block">
+            <h3>Controls</h3>
+            <ul class="key-list">
+              <li><kbd>A</kbd> / <kbd>◀</kbd> <span>Move Left</span></li>
+              <li><kbd>D</kbd> / <kbd>▶</kbd> <span>Move Right</span></li>
+              <li><kbd>Space</kbd> / <kbd>W</kbd> / <kbd>▲</kbd> <span>Jump</span></li>
+              <li><kbd>F</kbd> <span>Freeze Nearby Water / Waterfall</span></li>
+              <li><kbd>R</kbd> <span>Restart Current Level</span></li>
+              <li><kbd>ESC</kbd> <span>Pause Game</span></li>
+            </ul>
+          </div>
+          <div class="howto-block">
+            <h3>Core Frost Magic</h3>
+            <p>Channel frost magic with <kbd>F</kbd> near glowing water pools or frozen waterfalls to crystallize temporary ice bridges.</p>
+            <p>Watch the <strong>Ice Duration Ring</strong> &amp; <strong>Ice Energy Meter</strong>: frozen bridges crack and melt back into water after a few seconds!</p>
+            <p>Collect azure crystals, activate arcane checkpoints, evade frost sentinels, and shatter the Eternal Frost Guardian in Level 6.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="screen-settings" class="screen" aria-label="Settings">
+      <div class="frost-card modal-panel settings-panel">
+        <div class="panel-header">
+          <div>
+            <p class="subtitle-tag">SANCTUARY OPTIONS</p>
+            <h2>Settings</h2>
+          </div>
+          <button id="btn-settings-back" class="btn btn-ghost">← Back</button>
+        </div>
+        <div class="settings-list">
+          <label class="setting-row">
+            <span>Sound Effects &amp; Ambient Wind</span>
+            <input type="checkbox" id="opt-audio" checked />
+          </label>
+          <label class="setting-row">
+            <span>Master Volume</span>
+            <input type="range" id="opt-volume" min="0" max="100" value="65" />
+          </label>
+          <label class="setting-row">
+            <span>Heavy Snowfall Particles</span>
+            <input type="checkbox" id="opt-particles" checked />
+          </label>
+          <label class="setting-row">
+            <span>Screen Shake on Ice Shatter</span>
+            <input type="checkbox" id="opt-shake" checked />
+          </label>
+          <div class="setting-row danger-row">
+            <span>Reset Saved Kingdom Progress</span>
+            <button id="btn-reset-progress" class="btn btn-danger-outline">Reset Save</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMEPLAY SCREEN -->
+    <section id="screen-game" class="screen game-screen" aria-label="Gameplay">
+      <div class="game-viewport">
+        <!-- Top HUD -->
+        <header id="hud-bar" class="hud-bar">
+          <div class="hud-group">
+            <div class="hud-pill level-pill">
+              <span class="hud-label">REALM</span>
+              <span id="hud-level" class="hud-value">1 / 6</span>
+            </div>
+            <div class="hud-pill">
+              <span class="hud-label">SCORE</span>
+              <span id="hud-score" class="hud-value">0</span>
+            </div>
+            <div class="hud-pill">
+              <span class="hud-label">CRYSTALS</span>
+              <span id="hud-crystals" class="hud-value">0 / 0</span>
+            </div>
+            <div class="hud-pill">
+              <span class="hud-label">TIME</span>
+              <span id="hud-timer" class="hud-value">00:00</span>
+            </div>
+          </div>
+
+          <div class="hud-group hud-center-group">
+            <div class="hud-meter-wrap">
+              <div class="meter-header">
+                <span class="hud-label">ICE ENERGY</span>
+                <span id="hud-ice-status" class="ice-status-text">READY</span>
+              </div>
+              <div class="meter-track">
+                <div id="hud-ice-fill" class="meter-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud-group">
+            <div class="hud-pill lives-pill">
+              <span class="hud-label">LIVES</span>
+              <span id="hud-lives" class="hud-value hearts">❄ ❄ ❄</span>
+            </div>
+            <button id="btn-hud-restart" class="hud-icon-btn" title="Restart (R)" aria-label="Restart Level">↻</button>
+            <button id="btn-hud-pause" class="hud-icon-btn" title="Pause (ESC)" aria-label="Pause Game">⏸</button>
+          </div>
+        </header>
+
+        <!-- Boss Health Bar (Level 6 only) -->
+        <div id="boss-hud" class="boss-hud hidden">
+          <div class="boss-hud-header">
+            <span id="boss-name">ETERNAL FROST GUARDIAN</span>
+            <span id="boss-phase">PHASE I</span>
+          </div>
+          <div class="boss-bar-track">
+            <div id="boss-bar-fill" class="boss-bar-fill"></div>
+          </div>
+        </div>
+
+        <!-- Main Game Canvas -->
+        <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+        <!-- Touch / Quick Controls Hint Bar -->
+        <div id="game-bottom-bar" class="game-bottom-bar">
+          <span id="hud-level-title">Level 1 – Frozen Beginnings</span>
+          <span id="hud-checkpoint-toast" class="checkpoint-toast hidden">✦ Checkpoint Attuned</span>
+          <span class="hint-text">[A/D] Move • [Space] Jump • [F] Freeze Water • [R] Restart • [ESC] Pause</span>
+        </div>
+
+        <!-- PAUSE OVERLAY -->
+        <div id="overlay-pause" class="overlay hidden" role="dialog" aria-label="Game Paused">
+          <div class="frost-card overlay-card">
+            <p class="subtitle-tag">TIME FROZEN</p>
+            <h2>Game Paused</h2>
+            <div class="overlay-actions">
+              <button id="btn-pause-resume" class="btn btn-primary">Resume</button>
+              <button id="btn-pause-restart" class="btn btn-secondary">Restart Level</button>
+              <button id="btn-pause-menu" class="btn btn-ghost">Main Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEVEL COMPLETED OVERLAY -->
+        <div id="overlay-complete" class="overlay hidden" role="dialog" aria-label="Level Completed">
+          <div class="frost-card overlay-card">
+            <p class="subtitle-tag">REALM CLEARED</p>
+            <h2 id="complete-title">Level Complete!</h2>
+            <div class="stats-grid">
+              <div class="stat-box">
+                <span class="stat-label">SCORE</span>
+                <span id="complete-score" class="stat-value">0</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">TIME</span>
+                <span id="complete-time" class="stat-value">00:00</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">CRYSTALS</span>
+                <span id="complete-crystals" class="stat-value">0 / 0</span>
+              </div>
+            </div>
+            <div class="overlay-actions">
+              <button id="btn-complete-next" class="btn btn-primary">Next Level ▶</button>
+              <button id="btn-complete-replay" class="btn btn-secondary">Replay</button>
+              <button id="btn-complete-menu" class="btn btn-ghost">Main Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME OVER OVERLAY -->
+        <div id="overlay-gameover" class="overlay hidden" role="dialog" aria-label="Game Over">
+          <div class="frost-card overlay-card danger-card">
+            <p class="subtitle-tag">SHATTERED BY THE FROST</p>
+            <h2>Game Over</h2>
+            <p class="overlay-desc">The frozen abyss claimed your warmth. Rise again and channel the frost.</p>
+            <div class="overlay-actions">
+              <button id="btn-gameover-restart" class="btn btn-primary">Restart Level</button>
+              <button id="btn-gameover-menu" class="btn btn-ghost">Main Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FINAL VICTORY OVERLAY -->
+        <div id="overlay-victory" class="overlay hidden" role="dialog" aria-label="Final Victory">
+          <div class="frost-card overlay-card victory-card">
+            <div class="crown-emblem" aria-hidden="true">👑</div>
+            <p class="subtitle-tag">ALL SIX REALMS CONQUERED</p>
+            <h2>Hail, Sovereign of Frost!</h2>
+            <p class="overlay-desc">
+              You have mastered the frozen rivers, traversed the Aurora Peak, and shattered the Eternal Frost Guardian. Peace returns to the Frozen Kingdom.
+            </p>
+            <div class="stats-grid">
+              <div class="stat-box">
+                <span class="stat-label">FINAL SCORE</span>
+                <span id="victory-score" class="stat-value">0</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">TOTAL TIME</span>
+                <span id="victory-time" class="stat-value">00:00</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">REALMS</span>
+                <span class="stat-value">6 / 6 ✦</span>
+              </div>
+            </div>
+            <div class="overlay-actions">
+              <button id="btn-victory-again" class="btn btn-primary">Play Again</button>
+              <button id="btn-victory-menu" class="btn btn-ghost">Main Menu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
