@@ -69,9 +69,10 @@ export class Player {
       return { jumped: false };
     }
 
-    // Carry player along with moving platform from previous frame
-    if (this.onGround && this.standingPlatform && this.standingPlatform.dx) {
-      this.x += this.standingPlatform.dx;
+    // Carry player along with moving platform from current step
+    if (this.onGround && this.standingPlatform) {
+      if (this.standingPlatform.dx) this.x += this.standingPlatform.dx;
+      if (this.standingPlatform.dy) this.y += this.standingPlatform.dy;
     }
 
     const moveDir = (input.isRightHeld() ? 1 : 0) - (input.isLeftHeld() ? 1 : 0);
