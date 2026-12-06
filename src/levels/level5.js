@@ -71,7 +71,7 @@ export const level5 = {
       freezeDuration: 3.4,
       energyCost: 28,
     },
-    { id: "l5-sky-channel", x: 2625, y: 335, w: 260, h: 385, freezeDuration: 2.6, energyCost: 30 },
+    { id: "l5-sky-channel", x: 2625, y: 335, w: 260, h: 385, freezeDuration: 2.9, energyCost: 30 },
   ],
   movingPlatforms: [
     { x: 1245, y: 385, w: 92, h: 18, rangeX: 65, speed: 2.3, phase: 0 },
