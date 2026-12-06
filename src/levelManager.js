@@ -78,6 +78,7 @@ export class LevelManager {
       completed: {},
       bestScores: {},
       bestTimes: {},
+      bestCrystals: {},
       settings: {
         audio: true,
         volume: 65,
@@ -128,7 +129,7 @@ export class LevelManager {
     return Boolean(this.save.completed[id]);
   }
 
-  recordCompletion(id, score, timeSec) {
+  recordCompletion(id, score, timeSec, collected = 0, total = 0) {
     this.save.completed[id] = true;
     const prevBest = this.save.bestScores[id] || 0;
     if (score > prevBest) {
@@ -137,6 +138,11 @@ export class LevelManager {
     const prevTime = this.save.bestTimes[id];
     if (prevTime == null || timeSec < prevTime) {
       this.save.bestTimes[id] = timeSec;
+    }
+    if (!this.save.bestCrystals) this.save.bestCrystals = {};
+    const prevCrystals = this.save.bestCrystals[id]?.collected ?? 0;
+    if (collected >= prevCrystals) {
+      this.save.bestCrystals[id] = { collected, total };
     }
     if (id >= this.save.unlockedLevel && id < 6) {
       this.save.unlockedLevel = id + 1;

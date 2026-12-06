@@ -114,6 +114,8 @@ function initApp() {
       const unlocked = levelManager.isUnlocked(meta.id);
       const completed = levelManager.isCompleted(meta.id);
       const best = levelManager.save.bestScores[meta.id];
+      const bestTime = levelManager.save.bestTimes[meta.id];
+      const bestCrystals = levelManager.save.bestCrystals?.[meta.id];
 
       const card = document.createElement("button");
       card.type = "button";
@@ -128,6 +130,11 @@ function initApp() {
         ? `✦ Cleared • Best ${best ?? 0}`
         : "▶ Unlocked";
 
+      const extraStat =
+        completed && bestTime != null
+          ? `<span>⏱ ${formatTime(bestTime)} • 💎 ${bestCrystals?.collected ?? 0}/${bestCrystals?.total ?? 0}</span>`
+          : "";
+
       card.innerHTML = `
         <div class="level-card-top">
           <span>Realm ${meta.id}</span>
@@ -137,6 +144,7 @@ function initApp() {
         <p>${meta.description}</p>
         <div class="level-card-footer">
           <span>${statusText}</span>
+          ${extraStat}
         </div>
       `;
 

@@ -317,14 +317,16 @@ export class FrostboundGame {
     this.totalCampaignScore += finalLevelScore;
     this.totalCampaignTime += this.elapsedTime;
 
+    const collected = this.world.crystals.filter((c) => c.collected).length;
+    const total = this.world.crystals.length;
+
     this.levelManager.recordCompletion(
       this.currentLevelId,
       finalLevelScore,
-      this.elapsedTime
+      this.elapsedTime,
+      collected,
+      total
     );
-
-    const collected = this.world.crystals.filter((c) => c.collected).length;
-    const total = this.world.crystals.length;
 
     if (this.currentLevelId === 6) {
       this.state = "victory";
