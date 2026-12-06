@@ -3,6 +3,7 @@ import { FrostboundGame } from "./game.js";
 import { formatTime } from "./hud.js";
 import { level1 } from "./levels/level1.js";
 import { level2 } from "./levels/level2.js";
+import { level3 } from "./levels/level3.js";
 
 /**
  * Application bootstrap: binds menus, level selection, settings, overlays,
@@ -12,6 +13,7 @@ function initApp() {
   const levelManager = new LevelManager();
   levelManager.registerLevel(1, level1);
   levelManager.registerLevel(2, level2);
+  levelManager.registerLevel(3, level3);
 
   const screens = {
     menu: document.getElementById("screen-menu"),
