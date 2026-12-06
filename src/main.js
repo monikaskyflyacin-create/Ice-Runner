@@ -4,6 +4,7 @@ import { formatTime } from "./hud.js";
 import { level1 } from "./levels/level1.js";
 import { level2 } from "./levels/level2.js";
 import { level3 } from "./levels/level3.js";
+import { level4 } from "./levels/level4.js";
 
 /**
  * Application bootstrap: binds menus, level selection, settings, overlays,
@@ -14,6 +15,7 @@ function initApp() {
   levelManager.registerLevel(1, level1);
   levelManager.registerLevel(2, level2);
   levelManager.registerLevel(3, level3);
+  levelManager.registerLevel(4, level4);
 
   const screens = {
     menu: document.getElementById("screen-menu"),
