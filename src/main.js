@@ -6,6 +6,7 @@ import { level2 } from "./levels/level2.js";
 import { level3 } from "./levels/level3.js";
 import { level4 } from "./levels/level4.js";
 import { level5 } from "./levels/level5.js";
+import { level6 } from "./levels/level6.js";
 
 /**
  * Application bootstrap: binds menus, level selection, settings, overlays,
@@ -18,6 +19,7 @@ function initApp() {
   levelManager.registerLevel(3, level3);
   levelManager.registerLevel(4, level4);
   levelManager.registerLevel(5, level5);
+  levelManager.registerLevel(6, level6);
 
   const screens = {
     menu: document.getElementById("screen-menu"),

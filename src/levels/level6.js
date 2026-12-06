@@ -1,0 +1,153 @@
+/**
+ * Level 6 – The Eternal Frost
+ * Final Castle realm culminating in the 3-phase Eternal Frost Guardian boss puzzle.
+ */
+export const level6 = {
+  id: 6,
+  name: "Level 6 – The Eternal Frost",
+  theme: "castle",
+  width: 3500,
+  defaultIceDuration: 3.1,
+  spawn: { x: 55, y: 495 },
+  platforms: [
+    // Stage 1: Castle Gatehouse & Courtyard
+    { x: 0, y: 545, w: 190, h: 175 },
+    { x: 385, y: 510, w: 160, h: 210 },
+    { x: 735, y: 495, w: 135, h: 225 },
+    // Stage 2: Frozen Spire & Disappearing Hall
+    { x: 1200, y: 480, w: 80, h: 240 },
+    { x: 1410, y: 295, w: 220, h: 425 },
+    { x: 2050, y: 460, w: 150, h: 260 },
+    // Stage 3: Boss Arena
+    { x: 2200, y: 515, w: 180, h: 205 },
+    { x: 2545, y: 475, w: 230, h: 245 },
+    { x: 2940, y: 485, w: 560, h: 235 },
+  ],
+  waterZones: [
+    { id: "l6-moat-1", x: 190, y: 560, w: 195, h: 160, freezeDuration: 3.2, energyCost: 28 },
+    { id: "l6-moat-2", x: 545, y: 560, w: 190, h: 160, freezeDuration: 3.1, energyCost: 28 },
+    {
+      id: "l6-waterfall-1",
+      x: 1295,
+      y: 245,
+      w: 72,
+      h: 255,
+      isWaterfall: true,
+      ledges: [
+        { x: 1285, y: 430, w: 92, h: 18 },
+        { x: 1285, y: 360, w: 92, h: 18 },
+        { x: 1285, y: 290, w: 92, h: 18 },
+      ],
+      freezeDuration: 3.5,
+      energyCost: 28,
+    },
+    { id: "l6-basin-3", x: 1630, y: 485, w: 230, h: 235, freezeDuration: 3.0, energyCost: 28 },
+    // Boss Arena Frost Conduits
+    { id: "l6-conduit-left", x: 2380, y: 515, w: 165, h: 205, freezeDuration: 5.5, energyCost: 24 },
+    { id: "l6-conduit-right", x: 2775, y: 515, w: 165, h: 205, freezeDuration: 5.5, energyCost: 24 },
+  ],
+  disappearingBridges: [
+    { x: 930, y: 465, w: 80, h: 18, shakeDuration: 0.62, respawnDuration: 2.1 },
+    { x: 1920, y: 455, w: 80, h: 18, shakeDuration: 0.62, respawnDuration: 2.1 },
+  ],
+  movingPlatforms: [
+    { x: 1075, y: 445, w: 92, h: 18, rangeX: 48, speed: 2.2, phase: 0 },
+  ],
+  timedGates: [
+    { x: 630, y: 430, w: 22, h: 130, cycle: 3.6, openRatio: 0.55, phase: 0 },
+    { x: 1745, y: 355, w: 22, h: 130, cycle: 3.5, openRatio: 0.54, phase: 1.0 },
+  ],
+  fallingHazards: [
+    { x: 275, y: 95, w: 28, h: 48, triggerDist: 125, fallSpeed: 430, maxY: 560, warningTime: 0.42 },
+    { x: 1695, y: 75, w: 32, h: 32, isBlock: true, triggerDist: 125, fallSpeed: 440, maxY: 485, warningTime: 0.4 },
+  ],
+  enemies: [
+    {
+      id: "l6-sentinel-1",
+      type: "sentinel",
+      x: 445,
+      y: 474,
+      w: 30,
+      h: 36,
+      minX: 395,
+      maxX: 535,
+      speed: 105,
+      dir: 1,
+    },
+    {
+      id: "l6-sentinel-2",
+      type: "sentinel",
+      x: 1490,
+      y: 259,
+      w: 30,
+      h: 36,
+      minX: 1420,
+      maxX: 1620,
+      speed: 115,
+      dir: -1,
+    },
+    {
+      id: "l6-bat-1",
+      type: "bat",
+      x: 1515,
+      y: 190,
+      w: 30,
+      h: 24,
+      rangeX: 90,
+      rangeY: 24,
+      freq: 2.4,
+      phase: 0.4,
+    },
+  ],
+  crystals: [
+    { x: 275, y: 515 },
+    { x: 630, y: 512 },
+    { x: 958, y: 415 },
+    { x: 1320, y: 335 },
+    { x: 1510, y: 245, bonus: true },
+    { x: 1948, y: 405 },
+    { x: 2650, y: 425, bonus: true },
+  ],
+  checkpoints: [
+    { id: "l6-cp-1", x: 785, y: 443 },
+    { id: "l6-cp-2", x: 2095, y: 408 },
+  ],
+  boss: {
+    name: "Eternal Frost Guardian",
+    x: 2610,
+    y: 220,
+    baseY: 220,
+    w: 86,
+    h: 86,
+    minX: 2350,
+    maxX: 2980,
+    maxHp: 3,
+    conduitZones: ["l6-conduit-left", "l6-conduit-right"],
+    currentTargetZoneId: "l6-conduit-left",
+    seals: [
+      { x: 2442, y: 395, w: 40, h: 40 },
+      { x: 2837, y: 395, w: 40, h: 40 },
+    ],
+    sealObj: { x: 2442, y: 395, w: 40, h: 40, active: false },
+    weakPoint: {},
+  },
+  portal: { x: 3340, y: 415, w: 54, h: 70 },
+  signs: [
+    {
+      x: 20,
+      y: 375,
+      w: 220,
+      h: 56,
+      title: "THE ETERNAL FROST",
+      text: "Reach the Throne & shatter the Guardian!",
+    },
+    {
+      x: 2215,
+      y: 345,
+      w: 245,
+      h: 58,
+      title: "BOSS PUZZLE",
+      text: "Freeze the glowing conduit & leap into its Rune!",
+    },
+  ],
+};
