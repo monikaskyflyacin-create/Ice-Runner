@@ -668,6 +668,19 @@ kbd {
   box-shadow: 0 0 50px rgba(139, 92, 246, 0.35), 0 0 36px rgba(34, 211, 238, 0.25);
 }
 
+.victory-card .crown-emblem {
+  animation: crownFloat 2.4s ease-in-out infinite;
+}
+
+@keyframes crownFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.08);
+  }
+}
+
 @media (max-width: 820px) {
   .hud-bar {
     flex-wrap: wrap;

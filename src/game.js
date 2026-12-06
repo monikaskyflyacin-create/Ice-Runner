@@ -154,8 +154,18 @@ export class FrostboundGame {
       if (this.state === "paused" && this.input.isPausePressed()) {
         this.togglePause();
       }
-      this.particles.update(dt * 0.35);
-      this.renderFrame(0);
+      if (this.state === "victory") {
+        if (Math.random() < dt * 2.8) {
+          const fx = this.cameraX + 180 + Math.random() * (PHYSICS.VIEWPORT_WIDTH - 360);
+          const fy = 140 + Math.random() * 260;
+          this.particles.emitVictoryFireworks(fx, fy);
+        }
+        this.particles.update(dt);
+        this.renderFrame(dt);
+      } else {
+        this.particles.update(dt * 0.35);
+        this.renderFrame(0);
+      }
     }
 
     this.input.endFrame();
@@ -342,6 +352,11 @@ export class FrostboundGame {
 
     if (this.currentLevelId === 6) {
       this.state = "victory";
+      this.audio.playVictoryFanfare();
+      this.particles.emitVictoryFireworks(
+        this.player.x + this.player.w * 0.5,
+        this.player.y - 30
+      );
       this.callbacks.onVictory?.({
         score: this.levelManager.getTotalBestScore() || this.totalCampaignScore,
         time: this.totalCampaignTime,
