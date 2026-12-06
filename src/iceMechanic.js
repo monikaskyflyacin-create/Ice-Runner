@@ -35,7 +35,129 @@ export class IceMechanic {
       maxTimer: w.freezeDuration ?? defaultDuration,
       freezeAnim: 0,
       meltFlash: 0,
+      crackTick: 0,
     }));
+  }
+
+  /**
+   * Attempts to freeze the nearest valid water/waterfall zone.
+   * Prevents freezing if energy is insufficient or no target is in range.
+   * @param {import('./player.js').Player} player
+   * @returns {{ success: boolean, reason?: string, zone?: object }}
+   */
+  tryFreeze(player) {
+    if (player.dead) return { success: false, reason: "dead" };
+    const target = this.findTargetZone(player);
+    if (!target) {
+      return { success: false, reason: "no_target" };
+    }
+    if (this.energy < target.energyCost) {
+      this.insufficientTimer = 0.65;
+      return { success: false, reason: "low_energy", zone: target };
+    }
+
+    this.energy = Math.max(0, this.energy - target.energyCost);
+    target.frozen = true;
+    target.timer = target.freezeDuration;
+    target.maxTimer = target.freezeDuration;
+    target.freezeAnim = 1.0;
+    target.meltFlash = 0;
+    target.crackTick = 0;
+    player.triggerCast();
+
+    // If player is slightly intersecting top surface of newly frozen pool, snap cleanly on top
+    if (!target.isWaterfall) {
+      const playerBottom = player.y + player.h;
+      if (
+        player.x + player.w > target.x &&
+        player.x < target.x + target.w &&
+        playerBottom >= target.y &&
+        playerBottom <= target.y + 22
+      ) {
+        player.y = target.y - player.h;
+        player.vy = Math.min(0, player.vy);
+      }
+    }
+
+    return { success: true, zone: target };
+  }
+
+  /**
+   * Updates energy regeneration, wave animation, and ice melting timers.
+   * @param {number} dt
+   * @returns {{ meltedZones: Array, crackingZones: Array }}
+   */
+  update(dt) {
+    this.waveTime += dt;
+    this.energy = Math.min(this.maxEnergy, this.energy + this.regenRate * dt);
+    if (this.insufficientTimer > 0) {
+      this.insufficientTimer = Math.max(0, this.insufficientTimer - dt);
+    }
+
+    const meltedZones = [];
+    const crackingZones = [];
+
+    for (const zone of this.zones) {
+      if (zone.freezeAnim > 0) {
+        zone.freezeAnim = Math.max(0, zone.freezeAnim - dt * 3.2);
+      }
+      if (!zone.frozen) continue;
+
+      zone.timer -= dt;
+      const ratio = zone.timer / zone.maxTimer;
+      if (ratio <= 0.35 && zone.timer > 0) {
+        zone.meltFlash = 0.5 + 0.5 * Math.sin(this.waveTime * 22);
+        zone.crackTick += dt;
+        if (zone.crackTick >= 0.22) {
+          zone.crackTick = 0;
+          crackingZones.push(zone);
+        }
+      }
+
+      if (zone.timer <= 0) {
+        zone.frozen = false;
+        zone.timer = 0;
+        zone.meltFlash = 0;
+        meltedZones.push(zone);
+      }
+    }
+
+    return { meltedZones, crackingZones };
+  }
+
+  /**
+   * Returns summary of shortest active ice timer for HUD display.
+   * @returns {{ activeCount: number, minRatio: number, minSeconds: number }}
+   */
+  getActiveIceSummary() {
+    let activeCount = 0;
+    let minRatio = 1;
+    let minSeconds = 0;
+
+    for (const zone of this.zones) {
+      if (!zone.frozen) continue;
+      activeCount += 1;
+      const ratio = Math.max(0, zone.timer / zone.maxTimer);
+      if (activeCount === 1 || ratio < minRatio) {
+        minRatio = ratio;
+        minSeconds = Math.max(0, zone.timer);
+      }
+    }
+    return { activeCount, minRatio, minSeconds };
+  }
+
+  /**
+   * Unfreezes all water zones and refills energy (on respawn/restart).
+   */
+  resetAllIce() {
+    this.energy = this.maxEnergy;
+    this.insufficientTimer = 0;
+    for (const zone of this.zones) {
+      zone.frozen = false;
+      zone.timer = 0;
+      zone.freezeAnim = 0;
+      zone.meltFlash = 0;
+    }
   }
 
   /**
