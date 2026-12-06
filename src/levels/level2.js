@@ -15,7 +15,7 @@ export const level2 = {
     { x: 450, y: 515, w: 110, h: 205 },
     { x: 640, y: 470, w: 100, h: 250 },
     { x: 990, y: 495, w: 105, h: 225 },
-    { x: 1095, y: 410, w: 90, h: 22 },
+    { x: 1095, y: 410, w: 100, h: 22 },
     { x: 1225, y: 465, w: 110, h: 255 },
     { x: 1520, y: 510, w: 85, h: 210 },
     { x: 1810, y: 500, w: 110, h: 220 },
@@ -67,7 +67,7 @@ export const level2 = {
       y: 440,
       w: 28,
       h: 48,
-      minY: 365,
+      minY: 350,
       maxY: 505,
       freq: 2.3,
       phase: 0,
@@ -110,4 +110,14 @@ export const level2 = {
   movingPlatforms: [],
   fallingHazards: [],
   portal: { x: 2085, y: 375, w: 54, h: 70 },
+  signs: [
+    {
+      x: 35,
+      y: 375,
+      w: 220,
+      h: 56,
+      title: "CRYSTAL CAVES",
+      text: "Ice melts faster here — time your crossings!",
+    },
+  ],
 };
